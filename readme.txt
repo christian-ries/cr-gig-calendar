@@ -2,7 +2,7 @@
 Contributors: christian-ries
 Tags: calendar, gigs, events
 Requires PHP: 8.3
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 Requires at least: 6.2
 Tested up to: 7.2
 License: GPLv2 or later
@@ -45,6 +45,10 @@ No. The original table remains independent. Back up before migration.
 Yes. Choose the empty calendar setup option.
 
 == Changelog ==
+
+= 0.3.1 =
+* Rename the replacement widget to CR Gig Calendar while preserving its original widget ID and settings.
+* Update the widget description and translations.
 
 = 0.3.0 =
 * Rename the native Mobile view to Text view, including internal identifiers.

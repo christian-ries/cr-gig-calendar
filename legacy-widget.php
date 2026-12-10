@@ -18,9 +18,9 @@ class LegacyWidget extends \WP_Widget {
     public function __construct() {
         parent::__construct(
             'mfgigcal_ID',
-            __('MF Gig Calendar', 'cr-gig-calendar'),
+            __('CR Gig Calendar', 'cr-gig-calendar'),
             array(
-                'description' => __('MF Gig Calendar Widget displays a list of upcoming events.', 'cr-gig-calendar'),
+                'description' => __('Displays a list of upcoming events.', 'cr-gig-calendar'),
             )
         );
     }
@@ -156,7 +156,7 @@ class LegacyWidget extends \WP_Widget {
         <p>
             <label for="<?php echo esc_attr( $this->get_field_id( 'events_to_display' ) ); ?>">
                 <?php esc_html_e( 'How many events to display?', 'cr-gig-calendar' ); ?>
-                <input style="width:30px;"
+                <input style="width:80px;"
                     id="<?php echo esc_attr( $this->get_field_id( 'events_to_display' ) ); ?>"
                     name="<?php echo esc_attr( $this->get_field_name( 'events_to_display' ) ); ?>"
                     type="number" min="1" value="<?php echo esc_attr( $events_to_display ); ?>" />

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CR Gig Calendar
  * Description: A lightweight successor to MF Gig Calendar for musicians, bands, venues and concert organisers.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Author: Christian Ries
  * Author URI: https://sounds.lu/cries/
  * License: GPL-2.0-or-later

@@ -6,7 +6,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: CR Gig Calendar 0.3.0\n"
+"Project-Id-Version: CR Gig Calendar 0.3.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-08 07:07+0000\n"
 "PO-Revision-Date: 2026-12-08 08:00+0000\n"
@@ -19,15 +19,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: legacy-widget.php:21
-msgid "MF Gig Calendar"
-msgstr "MF Gig Calendar"
-
 #: legacy-widget.php:23
-msgid "MF Gig Calendar Widget displays a list of upcoming events."
-msgstr ""
-"Das MF Gig Calendar-Widget zeigt eine Liste bevorstehender "
-"Veranstaltungen an."
+msgid "Displays a list of upcoming events."
+msgstr "Zeigt eine Liste bevorstehender Veranstaltungen an."
 
 #: legacy-widget.php:41 legacy-widget.php:142
 msgid "View My Event Calendar"
@@ -111,6 +105,7 @@ msgid "Access denied."
 msgstr "Zugriff verweigert."
 
 #: cr-gig-calendar.php:70
+#: legacy-widget.php:21
 msgid "CR Gig Calendar"
 msgstr "CR Gig Calendar"
 
