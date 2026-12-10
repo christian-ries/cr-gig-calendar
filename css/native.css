@@ -1,0 +1,34 @@
+.crg-native-table { overflow-x:auto; }
+.crg-native table { width:100%; border-collapse:collapse; }
+.crg-native th,.crg-native td { padding:.5em; text-align:left; vertical-align:top; border-bottom:1px solid currentColor; }
+.crg-native .crg-month th { font-size:1.15em; background:rgba(127,127,127,.12); }
+.crg-native-text p { margin:.6em 0; }
+
+.crg-calendar-menu { margin: 0 0 1em; }
+.crg-calendar-menu a[aria-current="page"] { text-decoration: none; }
+
+.crg-native-detail .date-details { margin-bottom: 0; padding-bottom: 0; font-size: 1.2em; font-weight: normal; }
+.crg-native-detail .eventfooter { clear: both; color: gray; font-size: .8em; margin-top: .8em; padding-top: 0; border-top: 1px solid lightgray; }
+.crg-event-description { display: flow-root; }
+.crg-native-detail .wp-caption { max-width: 100%; }
+.crg-native-detail img { max-width: 100%; height: auto; }
+
+/* Event actions: original Addons layout, neutral palette. */
+.crg-native-detail .crg-event-actions {
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: rgba(127,127,127,.10);
+    border-left: 5px solid #777;
+    border-radius: 6px;
+    font-size: .9em;
+    line-height: 1.6;
+    clear: both;
+}
+.crg-native-detail .crg-event-actions strong { font-weight: 400; }
+.crg-native-detail .crg-event-actions a { text-decoration: underline; }
+.crg-native-detail .wp-caption-text { font-size: .8em; }
+
+.crg-calendar-menu:has(+ .crg-native-detail) { padding-bottom: .8em; border-bottom: 1px solid currentColor; }

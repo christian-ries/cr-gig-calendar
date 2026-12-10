@@ -1,0 +1,466 @@
+# Translations template for CR Gig Calendar.
+# Copyright (C) 2026 Christian Ries
+# This file is distributed under the same license as the CR Gig Calendar
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CR Gig Calendar 0.3.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 07:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: legacy-widget.php:21
+msgid "MF Gig Calendar"
+msgstr ""
+
+#: legacy-widget.php:23
+msgid "MF Gig Calendar Widget displays a list of upcoming events."
+msgstr ""
+
+#: legacy-widget.php:41 legacy-widget.php:142
+msgid "View My Event Calendar"
+msgstr ""
+
+#: legacy-widget.php:148
+msgid "Widget Title"
+msgstr ""
+
+#: legacy-widget.php:158
+msgid "How many events to display?"
+msgstr ""
+
+#: legacy-widget.php:171
+msgid "Display the widget even when there are no upcoming events."
+msgstr ""
+
+#: legacy-widget.php:177
+msgid "Date Format:"
+msgstr ""
+
+#: legacy-widget.php:190
+msgid "Add a link to the event calendar."
+msgstr ""
+
+#: legacy-widget.php:196
+msgid "Link Text"
+msgstr ""
+
+#: native.php:147 rss.php:28 settings.php:26
+msgid "Events"
+msgstr ""
+
+#: rss.php:28
+msgid "Upcoming events"
+msgstr ""
+
+#: legacy.php:84
+msgid "Event Information"
+msgstr ""
+
+#: legacy.php:84
+msgid "Upcoming Events"
+msgstr ""
+
+#: cr-gig-calendar.php:97 legacy.php:86
+msgid "Upcoming"
+msgstr ""
+
+#: legacy.php:88
+msgid "Archive"
+msgstr ""
+
+#: cr-gig-calendar.php:24
+msgid "An administrator must initialise the calendar."
+msgstr ""
+
+#: cr-gig-calendar.php:26
+msgid "Calendar setup"
+msgstr ""
+
+#: cr-gig-calendar.php:26
+msgid "The original MF Gig Calendar table will remain untouched."
+msgstr ""
+
+#: cr-gig-calendar.php:30
+#, python-format
+msgid "Import existing MF Gig Calendar events (%d)"
+msgstr ""
+
+#: cr-gig-calendar.php:31
+msgid "Start with an empty calendar"
+msgstr ""
+
+#: cr-gig-calendar.php:33
+msgid "CR Gig Calendar: complete calendar setup"
+msgstr ""
+
+#: cr-gig-calendar.php:61
+msgid "Access denied."
+msgstr ""
+
+#: cr-gig-calendar.php:70
+msgid "CR Gig Calendar"
+msgstr ""
+
+#: cr-gig-calendar.php:75
+msgid "Invalid title or dates. Return to the editor and correct them."
+msgstr ""
+
+#: cr-gig-calendar.php:79
+msgid "Save failed."
+msgstr ""
+
+#: cr-gig-calendar.php:83
+msgid "Delete this event permanently?"
+msgstr ""
+
+#: cr-gig-calendar.php:83
+msgid "Delete"
+msgstr ""
+
+#: cr-gig-calendar.php:84
+msgid "Add new event"
+msgstr ""
+
+#: cr-gig-calendar.php:87
+#, python-format
+msgid "Calendar initialised. Imported events: %d"
+msgstr ""
+
+#: cr-gig-calendar.php:88
+msgid "Event saved."
+msgstr ""
+
+#: cr-gig-calendar.php:89
+msgid "Event deleted."
+msgstr ""
+
+#: cr-gig-calendar.php:96
+#, python-format
+msgid "Total events: %d"
+msgstr ""
+
+#: cr-gig-calendar.php:96 native.php:142 native.php:197
+msgid "Search events"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "Past"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "All events"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "All years"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "All venues"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "All towns"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "Filter"
+msgstr ""
+
+#: cr-gig-calendar.php:97 native.php:206
+msgid "Date"
+msgstr ""
+
+#: cr-gig-calendar.php:97 cr-gig-calendar.php:106 native.php:206
+msgid "Time"
+msgstr ""
+
+#: cr-gig-calendar.php:97 native.php:206
+msgid "Event"
+msgstr ""
+
+#: cr-gig-calendar.php:97 cr-gig-calendar.php:106 native.php:206
+msgid "Venue"
+msgstr ""
+
+#: cr-gig-calendar.php:97 native.php:206
+msgid "Town"
+msgstr ""
+
+#: cr-gig-calendar.php:97
+msgid "Actions"
+msgstr ""
+
+#: cr-gig-calendar.php:99
+msgid "Edit"
+msgstr ""
+
+#: cr-gig-calendar.php:99 cr-gig-calendar.php:106
+msgid "Duplicate"
+msgstr ""
+
+#: cr-gig-calendar.php:101
+#, python-format
+msgid "Matching events: %d"
+msgstr ""
+
+#: cr-gig-calendar.php:105
+msgid "Edit event"
+msgstr ""
+
+#: cr-gig-calendar.php:105
+msgid "New event"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "Event title"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "Start date"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "End date (optional)"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "First line: venue name. Last line: postal code and town, where applicable."
+msgstr ""
+
+#: cr-gig-calendar.php:106 native.php:156
+msgid "Event details"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "Save"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "Save & return"
+msgstr ""
+
+#: cr-gig-calendar.php:106
+msgid "Cancel"
+msgstr ""
+
+#: settings.php:27
+msgid "Settings"
+msgstr ""
+
+#: settings.php:51
+msgid "CR Gig Calendar settings"
+msgstr ""
+
+#: settings.php:55
+msgid "Calendar page"
+msgstr ""
+
+#: settings.php:57
+msgid ""
+"Create and publish a public WordPress page containing the following "
+"shortcode:"
+msgstr ""
+
+#: settings.php:59
+msgid "Automatically detected:"
+msgstr ""
+
+#: settings.php:61
+msgid ""
+"Multiple calendar pages detected. Select the primary calendar page for "
+"external links and widgets."
+msgstr ""
+
+#: settings.php:62
+msgid "Primary calendar page"
+msgstr ""
+
+#: settings.php:62
+msgid "Select a page"
+msgstr ""
+
+#: settings.php:66
+msgid ""
+"Existing legacy calendar URLs take precedence. No page content is "
+"modified."
+msgstr ""
+
+#: settings.php:68
+msgid "General settings"
+msgstr ""
+
+#: settings.php:68
+msgid "Default calendar view"
+msgstr ""
+
+#: native.php:142 settings.php:69
+msgid "Text view"
+msgstr ""
+
+#: native.php:142 settings.php:69
+msgid "Table view"
+msgstr ""
+
+#: settings.php:71
+msgid "Event footer information"
+msgstr ""
+
+#: settings.php:72
+msgid "Display publication date"
+msgstr ""
+
+#: settings.php:72
+msgid "Display event ID"
+msgstr ""
+
+#: settings.php:73
+msgid "Copyright notice"
+msgstr ""
+
+#: settings.php:75
+msgid "RSS feed"
+msgstr ""
+
+#: settings.php:76
+msgid "Display RSS feed link"
+msgstr ""
+
+#: settings.php:76
+msgid "Include full event details"
+msgstr ""
+
+#: settings.php:77
+msgid "Event date format in feed"
+msgstr ""
+
+#: settings.php:79
+msgid "Open RSS feed"
+msgstr ""
+
+#: native.php:14
+msgid "Location not specified"
+msgstr ""
+
+#: native.php:41
+msgid "Event not found."
+msgstr ""
+
+#: native.php:56
+msgid "ADD TO CALENDAR"
+msgstr ""
+
+#: native.php:56
+msgid "Download iCalendar (.ics)"
+msgstr ""
+
+#: native.php:56
+msgid "Google Calendar"
+msgstr ""
+
+#: native.php:69
+msgid "Publication date: %1$s. Event ID = %2$d."
+msgstr ""
+
+#: native.php:71
+#, python-format
+msgid "Publication date: %s."
+msgstr ""
+
+#: native.php:73
+#, python-format
+msgid "Event ID = %d."
+msgstr ""
+
+#: native.php:142
+msgid "Archives"
+msgstr ""
+
+#: native.php:147
+msgid "Calendar views"
+msgstr ""
+
+#: native.php:192
+#, python-format
+msgid "Table view for %s"
+msgstr ""
+
+#: native.php:194
+msgid "Archive years"
+msgstr ""
+
+#: native.php:197
+msgid "Enter search item ..."
+msgstr ""
+
+#: native.php:197
+msgid "Search"
+msgstr ""
+
+#: native.php:200
+#, python-format
+msgid "Total matches found: %d"
+msgstr ""
+
+#: native.php:202
+msgid "No events found."
+msgstr ""
+
+#: native.php:206
+msgid "Day"
+msgstr ""
+
+#: native.php:235
+msgid "No event selected."
+msgstr ""
+
+
+#: settings.php
+msgid "Calendar navigation"
+msgstr ""
+
+#: settings.php
+msgid "At least one of Text view and Table view must remain enabled."
+msgstr ""
+
+#: cr-gig-calendar.php:38
+msgid "Invalid setup choice."
+msgstr ""
+
+#: cr-gig-calendar.php:39
+msgid "Calendar already exists. No data changed."
+msgstr ""
+
+#: cr-gig-calendar.php:40
+msgid "Original table missing."
+msgstr ""
+
+#: cr-gig-calendar.php:48
+msgid "Calendar table creation failed."
+msgstr ""
+
+#: cr-gig-calendar.php:55
+msgid "Migration verification failed. Original table remains untouched."
+msgstr ""
+
+#: cr-gig-calendar.php:58
+msgid "Setup failed. Existing calendar data remains untouched."
+msgstr ""
+
+#: cr-gig-calendar.php:74
+msgid "Invalid request."
+msgstr ""
+
+#: cr-gig-calendar.php:83
+msgid "Delete failed."
+msgstr ""
