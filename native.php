@@ -27,7 +27,7 @@ function native_rich_content($value) {
     if ($rendering) return '';
     $rendering = true;
     try {
-        return apply_filters('the_content', wp_kses_post((string)$value));
+        return wp_kses_post(apply_filters('the_content', wp_kses_post((string)$value)));
     } finally {
         $rendering = false;
     }
@@ -58,7 +58,7 @@ function native_detail($id) {
         ob_start();
         try {
             do_action('crgigcal_event_actions', $row);
-            $actions .= ob_get_contents();
+            $actions .= wp_kses_post(ob_get_contents());
         } finally {
             ob_end_clean();
         }
@@ -168,7 +168,7 @@ add_filter('the_title',function($title,$post_id=0){
     if (is_admin() || !is_page() || !in_the_loop() || !is_main_query() || (int)$post_id !== (int)get_queried_object_id() || !absint(legacy_request('event_id'))) return $title;
     $post=get_post($post_id);
     if (!$post || !has_shortcode($post->post_content,'crgigcal_list')) return $title;
-    return __('Event details','cr-gig-calendar');
+    return esc_html__('Event details','cr-gig-calendar');
 },10,2);
 
 function native_list($atts=[], $content=null, $tag='crgigcal_list') {

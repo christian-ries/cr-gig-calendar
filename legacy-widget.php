@@ -156,7 +156,7 @@ class LegacyWidget extends \WP_Widget {
         <p>
             <label for="<?php echo esc_attr( $this->get_field_id( 'events_to_display' ) ); ?>">
                 <?php esc_html_e( 'How many events to display?', 'cr-gig-calendar' ); ?>
-                <input style="width:80px;"
+                <input class="crg-widget-event-count"
                     id="<?php echo esc_attr( $this->get_field_id( 'events_to_display' ) ); ?>"
                     name="<?php echo esc_attr( $this->get_field_name( 'events_to_display' ) ); ?>"
                     type="number" min="1" value="<?php echo esc_attr( $events_to_display ); ?>" />
@@ -175,7 +175,7 @@ class LegacyWidget extends \WP_Widget {
         <p>
             <label for="<?php echo esc_attr( $this->get_field_id( 'widget_date_format' ) ); ?>">
                 <?php esc_html_e( 'Date Format:', 'cr-gig-calendar' ); ?>
-                <input style="width:70px;"
+                <input class="crg-widget-date-format"
                     id="<?php echo esc_attr( $this->get_field_id( 'widget_date_format' ) ); ?>"
                     name="<?php echo esc_attr( $this->get_field_name( 'widget_date_format' ) ); ?>"
                     type="text" value="<?php echo esc_attr( $widget_date_format ); ?>" />

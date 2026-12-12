@@ -71,21 +71,21 @@ function settings_page() {
     }
     echo '<p class="description">'.esc_html__('Existing legacy calendar URLs take precedence. No page content is modified.','cr-gig-calendar').'</p>';
     $settings = general_settings();
-    echo '<h2>'.esc_html__('General settings','cr-gig-calendar').'</h2><table class="form-table"><tr><th scope="row" style="font-weight: normal;"><label for="crg-default-view">'.esc_html__('Default calendar view','cr-gig-calendar').'</label></th><td><select id="crg-default-view" name="crgigcal_settings[default_view]">';
+    echo '<h2>'.esc_html__('General settings','cr-gig-calendar').'</h2><table class="form-table"><tr><th scope="row" class="crg-settings-label"><label for="crg-default-view">'.esc_html__('Default calendar view','cr-gig-calendar').'</label></th><td><select id="crg-default-view" name="crgigcal_settings[default_view]">';
     foreach (['text'=>__('Text view','cr-gig-calendar'),'table'=>__('Table view','cr-gig-calendar')] as $value=>$label) echo '<option value="'.esc_attr($value).'" '.selected($settings['default_view'],$value,false).'>'.esc_html($label).'</option>';
-    echo '</select></td></tr><tr><th scope="row" style="font-weight: normal;">'.esc_html__('Calendar navigation','cr-gig-calendar').'</th><td><fieldset>';
+    echo '</select></td></tr><tr><th scope="row" class="crg-settings-label">'.esc_html__('Calendar navigation','cr-gig-calendar').'</th><td><fieldset>';
     foreach (['text'=>__('Text view','cr-gig-calendar'),'table'=>__('Table view','cr-gig-calendar'),'archive'=>__('Archives','cr-gig-calendar'),'search'=>__('Search events','cr-gig-calendar')] as $view=>$label) {
         $key='enable_'.$view;
         echo '<label><input type="checkbox" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($settings[$key],1,false).'> '.esc_html($label).'</label><br>';
     }
     echo '<p class="description">'.esc_html__('At least one of Text view and Table view must remain enabled.','cr-gig-calendar').'</p></fieldset></td></tr></table>';
     echo '<h2>'.esc_html__('Event footer information','cr-gig-calendar').'</h2><table class="form-table">';
-    foreach (['show_publication_date'=>__('Display publication date','cr-gig-calendar'),'show_event_id'=>__('Display event ID','cr-gig-calendar')] as $key=>$label) echo '<tr><th scope="row" style="font-weight: normal;"><label for="crg-'.esc_attr($key).'">'.esc_html($label).'</label></th><td><input type="checkbox" id="crg-'.esc_attr($key).'" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($settings[$key],1,false).'></td></tr>';
-    echo '<tr><th scope="row" style="font-weight: normal;"><label for="crg-copyright">'.esc_html__('Copyright notice','cr-gig-calendar').'</label></th><td><input type="text" class="regular-text" id="crg-copyright" name="crgigcal_settings[copyright_notice]" value="'.esc_attr($settings['copyright_notice']).'"></td></tr></table>';
+    foreach (['show_publication_date'=>__('Display publication date','cr-gig-calendar'),'show_event_id'=>__('Display event ID','cr-gig-calendar')] as $key=>$label) echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-'.esc_attr($key).'">'.esc_html($label).'</label></th><td><input type="checkbox" id="crg-'.esc_attr($key).'" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($settings[$key],1,false).'></td></tr>';
+    echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-copyright">'.esc_html__('Copyright notice','cr-gig-calendar').'</label></th><td><input type="text" class="regular-text" id="crg-copyright" name="crgigcal_settings[copyright_notice]" value="'.esc_attr($settings['copyright_notice']).'"></td></tr></table>';
     $rss = rss_settings();
     echo '<h2>'.esc_html__('RSS feed','cr-gig-calendar').'</h2><table class="form-table">';
-    foreach (['rss_link'=>__('Display RSS feed link','cr-gig-calendar'),'rss_details'=>__('Include full event details','cr-gig-calendar')] as $key=>$label) echo '<tr><th scope="row" style="font-weight: normal;"><label for="crg-'.esc_attr($key).'">'.esc_html($label).'</label></th><td><input type="checkbox" id="crg-'.esc_attr($key).'" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($rss[$key],1,false).'></td></tr>';
-    echo '<tr><th scope="row" style="font-weight: normal;"><label for="crg-rss-format">'.esc_html__('Event date format in feed','cr-gig-calendar').'</label></th><td><select id="crg-rss-format" name="crgigcal_settings[rss_date_format]">';
+    foreach (['rss_link'=>__('Display RSS feed link','cr-gig-calendar'),'rss_details'=>__('Include full event details','cr-gig-calendar')] as $key=>$label) echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-'.esc_attr($key).'">'.esc_html($label).'</label></th><td><input type="checkbox" id="crg-'.esc_attr($key).'" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($rss[$key],1,false).'></td></tr>';
+    echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-rss-format">'.esc_html__('Event date format in feed','cr-gig-calendar').'</label></th><td><select id="crg-rss-format" name="crgigcal_settings[rss_date_format]">';
     foreach (['iso'=>'2026-12-08','dmy'=>'08-12-2026','mdy'=>'Dec 8, 2026'] as $value=>$label) echo '<option value="'.esc_attr($value).'" '.selected($rss['rss_date_format'],$value,false).'>'.esc_html($label).'</option>';
     echo '</select></td></tr></table><p><a href="'.esc_url(rss_url()).'">'.esc_html__('Open RSS feed','cr-gig-calendar').'</a></p>';
     submit_button();

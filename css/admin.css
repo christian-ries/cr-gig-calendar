@@ -1,0 +1,32 @@
+/* Calendar administration: event list and editor. */
+.widefat .crg-table-delete{margin-left:10px;background:#ffdf00!important;color:#111!important;border:1px solid #665500!important;font-weight:600}
+.widefat .crg-table-delete:hover,.widefat .crg-table-delete:focus{background:#ffec70!important;color:#111!important}
+
+.crg-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.crg-actions .crg-secondary-start{margin-left:28px}
+.crg-actions form{margin:0 0 0 28px}
+.crg-actions .crg-delete{background:#ffdf00!important;color:#111!important;border:1px solid #665500!important;font-weight:600}
+.crg-actions .crg-delete:hover,.crg-actions .crg-delete:focus{background:#ffec70!important;color:#111!important}
+.crg-event-form{width:100%;max-width:900px;box-sizing:border-box}
+.crg-event-form input,.crg-event-form .wp-editor-wrap{box-sizing:border-box;max-width:100%}
+.crg-grid{display:grid;grid-template-columns: minmax(220px,280px) minmax(0,640px);gap:36px}
+.crg-grid label,.crg-title{display:block;font-weight:600;margin:12px 0 5px}
+.crg-grid > div:first-child > input,.crg-title > input{width:100%}
+.crg-title input[name="title"]{display:block;font-size:24px;line-height:1.4;min-height:44px;padding:5px 10px;margin-top:5px}
+.crg-grid > div:nth-child(2){max-width:640px;min-width:0;position:relative;padding-top:0}
+.crg-grid label[for="crgvenue"]{position:absolute;top:0;left:0;margin:0;line-height:28px;z-index:1}
+.crg-grid #wp-crgvenue-wrap{margin:0}
+.crg-grid #wp-crgvenue-editor-tools{height:28px;min-height:28px}
+.crg-grid #wp-crgvenue-wrap .wp-editor-tabs{padding-top:0}
+.crg-grid #wp-crgvenue-wrap .wp-switch-editor{margin-top:0}
+.crg-grid #wp-crgvenue-wrap .wp-editor-container{clear:both}
+.crg-grid > div:first-child > label:first-child{margin:0 0 5px;line-height:23px}
+.crg-grid #crg_start_date{margin-top:0}
+@media(max-width:782px){.crg-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.crg-grid > div:first-child{max-width:280px}}
+
+/* Scoped settings and legacy widget controls. */
+.form-table th.crg-settings-label { font-weight: normal; }
+input.crg-widget-event-count { width: 80px; }
+input.crg-widget-date-format { width: 70px; }
+.crg-delete-form { display: inline; }
