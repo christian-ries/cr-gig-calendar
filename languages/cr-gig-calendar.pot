@@ -7,7 +7,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: CR Gig Calendar 0.3.2\n"
+"Project-Id-Version: CR Gig Calendar 0.4.2\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-08 07:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -460,4 +460,20 @@ msgstr ""
 
 #: cr-gig-calendar.php:83
 msgid "Delete failed."
+msgstr ""
+
+#: cr-gig-calendar.php:121
+msgid "All event types"
+msgstr ""
+
+#: cr-gig-calendar.php:121
+msgid "Public events"
+msgstr ""
+
+#: cr-gig-calendar.php:121
+msgid "Private events"
+msgstr ""
+
+#: cr-gig-calendar.php:121
+msgid "Corporate events"
 msgstr ""

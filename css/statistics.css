@@ -1,0 +1,54 @@
+
+/* CR Gig Calendar statistics */
+.crg-statistics {
+    margin-top: 1.5em;
+}
+.crg-year-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 0;
+}
+.crg-year-column {
+    flex: 0 0 45px;
+    text-align: center;
+    font-size: .85em;
+}
+.crg-year-bar {
+    width: 33px;
+    margin: 3px auto;
+    background: #187bf2;
+}
+.crg-venue-heading {
+    margin-top: 2em;
+}
+.crg-venue-row {
+    display: flex;
+    gap: .6em;
+    align-items: center;
+    margin: 5px 0;
+}
+.crg-venue-count {
+    flex: 0 0 2.5em;
+    text-align: right;
+}
+.crg-venue-track {
+    flex: 0 0 auto;
+    min-width: 3px;
+}
+.crg-venue-row > span:last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.crg-venue-bar {
+    min-width: 3px;
+    height: 20px;
+    background: #0073aa;
+}
+@media (max-width: 480px) {
+    .crg-venue-row {
+        font-size: .9em;
+    }
+}

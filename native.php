@@ -1,6 +1,7 @@
 <?php
 namespace CRGigCalendar;
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/statistics.php';
 
 // Native presentation, adapted from Addons livemusic.lu by Christian Ries.
 function native_venue($value) {
@@ -144,6 +145,7 @@ function native_menu($base,$view='text',$archive=false,$detail=false) {
         'text'=>[__('Text view','cr-gig-calendar'),$settings['default_view']==='table'?['eview'=>'text']:[],!$detail && !$archive && $view==='text'],
         'table'=>[__('Table view','cr-gig-calendar').' ⌸',['eview'=>'table'],!$detail && !$archive && $view==='table'],
         'archive'=>[__('Archives','cr-gig-calendar'),['eyear'=>substr($today,0,4)],!$detail && $archive],
+        'statistics'=>[__('Event statistics','cr-gig-calendar'),['eview'=>'statistics'],!$detail && !$archive && $view==='statistics'],
         'search'=>[__('Search events','cr-gig-calendar'),['eview'=>'search'],!$detail && $view==='search']
     ];
     foreach ($menu_items as $key=>[$label,$args,$active]) {
@@ -179,11 +181,19 @@ function native_list($atts=[], $content=null, $tag='crgigcal_list') {
     $id=absint(legacy_request('event_id'));
     if ($id && !$a['details_url']) return native_menu($base,'text',false,true).native_detail($id);
     $view=legacy_request('eview') ?: (legacy_request('eyear') ? 'text' : $a['view']);
-    if (!in_array($view,['text','table','report','search'],true)) $view='text';
+    if (!in_array($view,['text','table','report','search','statistics'],true)) $view='text';
     $today=current_time('Y-m-d');
     $requested_year=legacy_request('eyear');
     $archive=$view!=='search' && ($a['mode']==='archive' || !empty($requested_year));
     $settings=general_settings();
+    if ($view==='statistics') {
+        if (!empty($settings['enable_statistics'])) {
+            return native_menu($base,'statistics',false)
+                . native_statistics();
+        }
+        $view=$settings['default_view'];
+        $archive=false;
+    }
     if ($view==='search' && empty($settings['enable_search'])) { $view=$settings['default_view']; $archive=false; }
     if ($archive && empty($settings['enable_archive'])) { $archive=false; $view=$settings['default_view']; }
     if (in_array($view,['text','table'],true) && empty($settings['enable_'.$view])) $view=$settings['default_view'];

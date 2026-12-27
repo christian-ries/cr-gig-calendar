@@ -2,11 +2,10 @@
 
 A free, lightweight WordPress event calendar for musicians, bands, venues and concert organisers, with built-in migration from MF Gig Calendar.
 
-Developed by Christian Ries, Luxembourg, and used in production by Live Music ASBL.
+Developed by Christian Ries, Luxembourg.
 
 - **[Download the latest installable release](https://github.com/christian-ries/cr-gig-calendar/releases/latest)**
 - [Project website](https://sounds.lu/crgigcal/)
-- [Live calendar example](https://livemusic.lu/events/)
 - [Full documentation](readme.txt)
 - [Report an issue](https://github.com/christian-ries/cr-gig-calendar/issues)
 
@@ -15,6 +14,8 @@ Developed by Christian Ries, Luxembourg, and used in production by Live Music AS
 - Upcoming events in responsive text and table views
 - Event archives, whole-word search and individual event details
 - Event creation, editing and duplication
+- Administration filters for public, private and corporate events
+- Optional event and venue statistics
 - Upcoming-event widget, iCalendar (ICS) export, Google Calendar links and RSS feeds
 - Configurable calendar navigation
 - English, German and French translations

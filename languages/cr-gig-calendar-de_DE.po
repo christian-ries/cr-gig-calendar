@@ -6,7 +6,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: CR Gig Calendar 0.3.2\n"
+"Project-Id-Version: CR Gig Calendar 0.4.2\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-08 07:07+0000\n"
 "PO-Revision-Date: 2026-12-08 08:00+0000\n"
@@ -464,3 +464,19 @@ msgstr "Ungültige Anfrage."
 
 msgid "Delete failed."
 msgstr "Löschen fehlgeschlagen."
+
+#: cr-gig-calendar.php:121
+msgid "All event types"
+msgstr "Alle Veranstaltungsarten"
+
+#: cr-gig-calendar.php:121
+msgid "Public events"
+msgstr "Öffentliche Veranstaltungen"
+
+#: cr-gig-calendar.php:121
+msgid "Private events"
+msgstr "Private Veranstaltungen"
+
+#: cr-gig-calendar.php:121
+msgid "Corporate events"
+msgstr "Firmenveranstaltungen"

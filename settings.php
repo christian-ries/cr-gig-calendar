@@ -35,20 +35,25 @@ function sanitize_settings($input) {
     $settings['calendar_page'] = isset(calendar_pages()[$id]) ? $id : 0;
     $input = is_array($input) ? $input : [];
     $settings['default_view'] = ($input['default_view'] ?? '') === 'table' ? 'table' : 'text';
-    foreach (['text','table','archive','search'] as $view) $settings['enable_'.$view] = !empty($input['enable_'.$view]) ? 1 : 0;
+    foreach (['text','table','archive','statistics','search'] as $view) $settings['enable_'.$view] = !empty($input['enable_'.$view]) ? 1 : 0;
     if (!$settings['enable_text'] && !$settings['enable_table']) {
         add_settings_error('crgigcal_settings','crgigcal_views',__('At least one of Text view and Table view must remain enabled.','cr-gig-calendar'));
         return (array) get_option('crgigcal_settings', []);
     }
     if (!$settings['enable_'.$settings['default_view']]) $settings['default_view'] = $settings['enable_text'] ? 'text' : 'table';
     foreach (['show_publication_date','show_event_id'] as $key) $settings[$key] = !empty($input[$key]) ? 1 : 0;
+    $sy = absint($input['statistics_start_year'] ?? 0);
+    $settings['statistics_start_year'] =
+        ($sy >= 1000 && $sy <= 9999) ? $sy : 0;
+    $settings['statistics_organiser'] =
+        sanitize_text_field($input['statistics_organiser'] ?? '');
     $settings['copyright_notice'] = sanitize_text_field($input['copyright_notice'] ?? '');
     foreach (['rss_link','rss_details'] as $key) $settings[$key] = !empty($input[$key]) ? 1 : 0;
     $settings['rss_date_format'] = in_array($input['rss_date_format'] ?? '', ['iso','mdy','dmy'], true) ? $input['rss_date_format'] : 'iso';
     return $settings;
 }
 function general_settings() {
-    return wp_parse_args((array) get_option('crgigcal_settings', []), ['default_view'=>'text','enable_text'=>1,'enable_table'=>1,'enable_archive'=>1,'enable_search'=>1,'show_publication_date'=>1,'show_event_id'=>1,'copyright_notice'=>'']);
+    return wp_parse_args((array) get_option('crgigcal_settings', []), ['default_view'=>'text','enable_text'=>1,'enable_table'=>1,'enable_archive'=>1,'enable_search'=>1,'enable_statistics'=>0,'statistics_start_year'=>0,'statistics_organiser'=>'','show_publication_date'=>1,'show_event_id'=>1,'copyright_notice'=>'']);
 }
 function settings_page() {
     if (!current_user_can('manage_options')) return;
@@ -74,11 +79,25 @@ function settings_page() {
     echo '<h2>'.esc_html__('General settings','cr-gig-calendar').'</h2><table class="form-table"><tr><th scope="row" class="crg-settings-label"><label for="crg-default-view">'.esc_html__('Default calendar view','cr-gig-calendar').'</label></th><td><select id="crg-default-view" name="crgigcal_settings[default_view]">';
     foreach (['text'=>__('Text view','cr-gig-calendar'),'table'=>__('Table view','cr-gig-calendar')] as $value=>$label) echo '<option value="'.esc_attr($value).'" '.selected($settings['default_view'],$value,false).'>'.esc_html($label).'</option>';
     echo '</select></td></tr><tr><th scope="row" class="crg-settings-label">'.esc_html__('Calendar navigation','cr-gig-calendar').'</th><td><fieldset>';
-    foreach (['text'=>__('Text view','cr-gig-calendar'),'table'=>__('Table view','cr-gig-calendar'),'archive'=>__('Archives','cr-gig-calendar'),'search'=>__('Search events','cr-gig-calendar')] as $view=>$label) {
+    foreach (['text'=>__('Text view','cr-gig-calendar'),'table'=>__('Table view','cr-gig-calendar'),'archive'=>__('Archives','cr-gig-calendar'),'statistics'=>__('Event statistics','cr-gig-calendar'),'search'=>__('Search events','cr-gig-calendar')] as $view=>$label) {
         $key='enable_'.$view;
         echo '<label><input type="checkbox" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($settings[$key],1,false).'> '.esc_html($label).'</label><br>';
     }
     echo '<p class="description">'.esc_html__('At least one of Text view and Table view must remain enabled.','cr-gig-calendar').'</p></fieldset></td></tr></table>';
+    echo '<h2>'.esc_html__('Statistics settings','cr-gig-calendar').'</h2>';
+    echo '<table class="form-table"><tr><th scope="row"><label for="crg-stats-year">'
+        .esc_html__('Statistics starting year','cr-gig-calendar')
+        .'</label></th><td><input type="number" min="1000" max="9999" '
+        .'id="crg-stats-year" name="crgigcal_settings[statistics_start_year]" value="'
+        .esc_attr($settings['statistics_start_year'] ?: '').'">'
+        .'<p class="description">'
+        .esc_html__('Leave empty to include all recorded events.','cr-gig-calendar')
+        .'</p></td></tr>';
+    echo '<tr><th scope="row"><label for="crg-stats-organiser">'
+        .esc_html__('Organisation name','cr-gig-calendar')
+        .'</label></th><td><input type="text" class="regular-text" '
+        .'id="crg-stats-organiser" name="crgigcal_settings[statistics_organiser]" value="'
+        .esc_attr($settings['statistics_organiser']).'"></td></tr></table>';
     echo '<h2>'.esc_html__('Event footer information','cr-gig-calendar').'</h2><table class="form-table">';
     foreach (['show_publication_date'=>__('Display publication date','cr-gig-calendar'),'show_event_id'=>__('Display event ID','cr-gig-calendar')] as $key=>$label) echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-'.esc_attr($key).'">'.esc_html($label).'</label></th><td><input type="checkbox" id="crg-'.esc_attr($key).'" name="crgigcal_settings['.esc_attr($key).']" value="1" '.checked($settings[$key],1,false).'></td></tr>';
     echo '<tr><th scope="row" class="crg-settings-label"><label for="crg-copyright">'.esc_html__('Copyright notice','cr-gig-calendar').'</label></th><td><input type="text" class="regular-text" id="crg-copyright" name="crgigcal_settings[copyright_notice]" value="'.esc_attr($settings['copyright_notice']).'"></td></tr></table>';
