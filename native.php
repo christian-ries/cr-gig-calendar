@@ -51,7 +51,10 @@ function native_detail($id) {
         $out='<article class="crg-native-detail"><p class="date-details">'.esc_html($date).'</p><h2>'.esc_html($row->title).'</h2>';
         $out.='<div class="crg-event-venue">'.native_rich_content($row->venue).'</div><div class="crg-event-description">'.native_rich_content($row->details).'</div>';
         $url=add_query_arg('event_id',(int)$row->id,get_permalink() ?: home_url('/'));
-        $calendar=native_calendar_data($row,$url);
+        // Calendar exports are available for public events only.
+        $calendar = admin_filter_event_kind((array) $row) === 'public'
+            ? native_calendar_data($row, $url)
+            : false;
         $actions = '';
         if ($calendar) {
             $actions.='<span class="crg-calendar-links"><strong>'.esc_html__('ADD TO CALENDAR','cr-gig-calendar').'</strong> → <a href="'.esc_attr('data:text/calendar;base64,'.base64_encode($calendar['ics'])).'" download="event-'.(int)$row->id.'.ics">'.esc_html__('Download iCalendar (.ics)','cr-gig-calendar').'</a> | <a href="'.esc_url($calendar['google']).'" target="_blank" rel="noopener noreferrer">'.esc_html__('Google Calendar','cr-gig-calendar').'</a></span>';

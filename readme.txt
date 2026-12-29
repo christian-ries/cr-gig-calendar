@@ -2,7 +2,7 @@
 Contributors: christian-ries
 Tags: calendar, gigs, events
 Requires PHP: 8.3
-Stable tag: 0.4.2
+Stable tag: 0.4.3
 Requires at least: 6.2
 Tested up to: 7.2
 License: GPLv2 or later
@@ -66,6 +66,10 @@ No. The original table remains independent. Back up before migration.
 Yes. Choose the empty calendar setup option.
 
 == Changelog ==
+
+= 0.4.3 =
+* Restrict iCalendar downloads and Google Calendar links to public events.
+* Automatically hide calendar export links for private and corporate events.
 
 = 0.4.2 =
 
